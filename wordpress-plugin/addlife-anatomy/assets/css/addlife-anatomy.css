@@ -1,0 +1,584 @@
+.al-anatomy-wrap {
+  --al-bg-canvas: #F9F7F3;
+  --al-bg-surface: #FFFFFF;
+  --al-bg-sand: #F1EDE4;
+  --al-bg-sage: #E6F0EF;
+
+  --al-ink-primary: #162326;
+  --al-ink-secondary: #516063;
+  --al-ink-muted: #728083;
+  --al-ink-inverse: #F9F7F3;
+
+  --al-brand-teal: #0D4F54;
+  --al-brand-teal-hover: #093B3F;
+  --al-accent-terracotta: #C85A32;
+  --al-accent-terracotta-soft: rgba(200, 90, 50, 0.16);
+
+  --al-border-hairline: #E3DDD2;
+  --al-border-strong: #CEC6B8;
+
+  --al-radius-sm: 6px;
+  --al-radius-md: 12px;
+  --al-radius-lg: 18px;
+  --al-radius-pill: 999px;
+
+  --al-shadow-card: 0 1px 2px rgba(22, 35, 38, 0.04), 0 8px 24px rgba(22, 35, 38, 0.04);
+  --al-shadow-elevated: 0 12px 36px rgba(17, 35, 38, 0.08);
+
+  --al-font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --al-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --al-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --al-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background-color: var(--al-bg-canvas);
+  color: var(--al-ink-primary);
+  font-family: var(--al-font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 36px 56px;
+  border-bottom: 1px solid var(--al-border-hairline);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.al-anatomy-wrap *,
+.al-anatomy-wrap *::before,
+.al-anatomy-wrap *::after {
+  box-sizing: border-box;
+}
+
+.al-anatomy-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.al-anatomy-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .al-anatomy-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .al-anatomy-wrap {
+    padding-block: 48px 80px;
+  }
+  .al-anatomy-grid {
+    grid-template-columns: 1.05fr 1fr 1.05fr;
+    gap: 28px;
+    align-items: center;
+  }
+}
+
+/* Left Column */
+.al-anatomy-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.al-anatomy-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--al-brand-teal);
+}
+
+.al-anatomy-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background-color: var(--al-accent-terracotta);
+  border-radius: 2px;
+}
+
+.al-anatomy-title {
+  margin: 0;
+  font-family: var(--al-font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--al-ink-primary);
+}
+
+.al-anatomy-title em {
+  font-style: italic;
+  color: var(--al-brand-teal);
+}
+
+.al-anatomy-subtitle {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--al-ink-secondary);
+  max-width: 44ch;
+}
+
+.al-anatomy-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.al-anatomy-selector-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--al-ink-muted);
+}
+
+.al-anatomy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.al-anatomy-pill {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--al-radius-pill);
+  border: 1px solid var(--al-border-strong);
+  background-color: var(--al-bg-surface);
+  color: var(--al-ink-secondary);
+  font-family: var(--al-font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: all 150ms var(--al-ease-out);
+}
+
+.al-anatomy-pill:hover {
+  border-color: var(--al-brand-teal);
+  color: var(--al-brand-teal);
+  background-color: var(--al-bg-surface);
+}
+
+.al-anatomy-pill.is-active,
+.al-anatomy-pill.is-active:hover {
+  background-color: var(--al-brand-teal);
+  border-color: var(--al-brand-teal);
+  color: var(--al-ink-inverse);
+}
+
+.al-anatomy-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.al-anatomy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: var(--al-radius-pill);
+  font-family: var(--al-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 160ms var(--al-ease-out), border-color 160ms var(--al-ease-out), transform 160ms var(--al-ease-out), color 160ms var(--al-ease-out);
+}
+
+.al-anatomy-btn-primary {
+  background-color: var(--al-brand-teal);
+  color: var(--al-ink-inverse);
+}
+
+.al-anatomy-btn-primary:hover {
+  background-color: var(--al-brand-teal-hover);
+  color: var(--al-ink-inverse);
+  transform: translateY(-1px);
+}
+
+.al-anatomy-btn-secondary {
+  background-color: var(--al-bg-surface);
+  color: var(--al-ink-primary);
+  border-color: var(--al-border-strong);
+}
+
+.al-anatomy-btn-secondary:hover {
+  border-color: var(--al-brand-teal);
+  color: var(--al-brand-teal);
+}
+
+.al-anatomy-btn-accent {
+  width: 100%;
+  background-color: var(--al-accent-terracotta);
+  color: #FFFFFF;
+}
+
+.al-anatomy-btn-accent:hover {
+  background-color: #B34D28;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.al-anatomy-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--al-border-hairline);
+  font-size: 0.85rem;
+  color: var(--al-ink-secondary);
+}
+
+.al-anatomy-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.al-anatomy-trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--al-accent-terracotta);
+  flex-shrink: 0;
+}
+
+/* Center Column: Interactive Skeleton Stage (labels sit outside skeleton frame) */
+.al-anatomy-stage {
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+  background-color: var(--al-bg-surface);
+  background-image:
+    linear-gradient(to right, rgba(22, 35, 38, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 35, 38, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid var(--al-border-hairline);
+  border-radius: var(--al-radius-lg);
+  box-shadow: var(--al-shadow-card);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.al-anatomy-stage-top {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.al-anatomy-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--al-radius-pill);
+  background-color: var(--al-bg-canvas);
+  border: 1px solid var(--al-border-hairline);
+  font-family: var(--al-font-mono);
+  font-size: 0.72rem;
+  color: var(--al-ink-secondary);
+}
+
+.al-anatomy-frame {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 2 / 3;
+}
+
+.al-anatomy-skeleton-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+}
+
+.al-anatomy-stage-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.al-anatomy-stage-hint {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--al-radius-pill);
+  background-color: rgba(22, 35, 38, 0.88);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.al-anatomy-hotspot-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.al-anatomy-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.al-anatomy-hotspot:focus-visible {
+  outline: 2px solid var(--al-brand-teal);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.al-anatomy-pulse {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--al-brand-teal);
+  opacity: 0.5;
+  animation: alPulseRing 2.4s var(--al-ease-out) infinite;
+}
+
+.al-anatomy-core {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--al-brand-teal);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(13, 79, 84, 0.35);
+  transition: transform 180ms var(--al-ease-out), background-color 180ms var(--al-ease-out);
+}
+
+.al-anatomy-hotspot:hover .al-anatomy-core,
+.al-anatomy-hotspot:focus-visible .al-anatomy-core {
+  transform: scale(1.25);
+}
+
+.al-anatomy-hotspot.is-active .al-anatomy-core {
+  width: 17px;
+  height: 17px;
+  background-color: var(--al-accent-terracotta);
+  box-shadow: 0 0 0 5px var(--al-accent-terracotta-soft), 0 3px 10px rgba(200, 90, 50, 0.4);
+}
+
+.al-anatomy-hotspot.is-active .al-anatomy-pulse {
+  border-color: var(--al-accent-terracotta);
+}
+
+.al-anatomy-tooltip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 4px 10px;
+  border-radius: var(--al-radius-sm);
+  background-color: var(--al-ink-primary);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .al-anatomy-hotspot:hover .al-anatomy-tooltip,
+  .al-anatomy-hotspot:focus-visible .al-anatomy-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Never let floating tooltips cover the skeleton on phones or touch screens */
+@media (hover: none), (max-width: 767px) {
+  .al-anatomy-tooltip {
+    display: none;
+  }
+  .al-anatomy-cta-row .al-anatomy-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@keyframes alPulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  75% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-anatomy-pulse {
+    animation: none;
+  }
+}
+
+/* Right Column: Joint Assessment Card */
+.al-anatomy-panel {
+  background-color: var(--al-bg-surface);
+  border: 1px solid var(--al-border-hairline);
+  border-radius: var(--al-radius-lg);
+  box-shadow: var(--al-shadow-elevated);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.al-anatomy-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--al-border-hairline);
+}
+
+.al-anatomy-panel-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--al-accent-terracotta);
+}
+
+.al-anatomy-panel-title {
+  margin: 4px 0 0;
+  font-family: var(--al-font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--al-ink-primary);
+}
+
+.al-anatomy-panel-code {
+  font-family: var(--al-font-mono);
+  font-size: 0.75rem;
+  padding: 4px 9px;
+  border-radius: var(--al-radius-sm);
+  background-color: var(--al-bg-sand);
+  color: var(--al-ink-secondary);
+  flex-shrink: 0;
+}
+
+.al-anatomy-panel-visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 175px;
+  border-radius: var(--al-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--al-border-hairline);
+  background-color: #F5F1E8;
+}
+
+.al-anatomy-panel-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.al-anatomy-section-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--al-ink-muted);
+  margin-bottom: 8px;
+}
+
+.al-anatomy-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.al-anatomy-condition-tag {
+  padding: 6px 12px;
+  border-radius: var(--al-radius-pill);
+  background-color: var(--al-bg-sage);
+  color: var(--al-brand-teal);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.al-anatomy-care-box {
+  padding: 14px 16px;
+  border-radius: var(--al-radius-md);
+  background-color: var(--al-bg-canvas);
+  border-left: 3px solid var(--al-brand-teal);
+}
+
+.al-anatomy-care-text {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--al-ink-primary);
+}
+
+.al-anatomy-panel-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--al-ink-secondary);
+}
+
+.al-anatomy-panel-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--al-border-hairline);
+}
+
+.al-anatomy-meta-item span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--al-ink-muted);
+}
+
+.al-anatomy-meta-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--al-ink-primary);
+}

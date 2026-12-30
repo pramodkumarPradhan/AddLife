@@ -1,0 +1,15 @@
+{
+  "name": "addlife-physiotherapy-mern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Addlife Physiotherapy Clinic — MERN Stack Application (MongoDB, Express, React, Node.js)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n \"API,WEB\" -c \"teal,yellow\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
